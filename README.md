@@ -29,13 +29,32 @@ Imagine you are teaching a brand new programmer a brief lesson about functions a
 Below, we've provided an outline for your response but feel free to modify it as you see fit.
 
 ### Response
+According to MDN, a function is a set of instructions that performs a specific task and return data.
 
-[Replace with your explanation of the concept with an analogy]
+You can think of a function like a worker at a sports analytics company. Let's say that this worker is assigned  to calculate the speed of every horse in a race event. Instead of manually repeating the same steps for each horse like converting race time to seconds, they can use a function to do it for them. Functions help compute repeated tasks with different inputs, to shorten your code and reducing errors.
 
-Check out this example:
 
-```js
-// Add your example here
+```javascript
+const average_speed_per_hours = (miles, time) => {
+    let t = time.split(":");
+    let minutes = Number(t[0]);
+    let seconds = Number(t[1]);
+
+    // convert total time to hours
+    let totalHours = (minutes * 60 + seconds) / 3600;
+    let speed = miles / totalHours;
+
+    // calculate speed in miles per hour
+    return Math.round(speed * 100) / 100;
+};
+
+// Horse A
+console.log(average_speed_per_hours(1.5, "1:05"));  // 83.08 mph
+// Horse B
+console.log(average_speed_per_hours(1.5, "1:50"));  // 49.09 mph
+// Horse C
+console.log(average_speed_per_hours(1.5, "1:38"));  // 55.1 mph
 ```
+The `average_speed_per_hours` function is an arrow function that takes two parameters: `miles` representing the horse's race distance as a number and `time` representing the horse's race time in the format `minutes:seconds`. Inside the function, the time string is split into minutes and seconds, which are then converted into `totalHours`. The speed is then calculated using the formula `miles / totalHours`, resulting in the average speed in miles per hour (mph). The function returns this speed, rounded to two decimal places. Finally, the function is called with each horse’s race time and distance to compute their average speed.
 
-[Replace with your explanation of the example and explanation of the syntax]
+By using a function, we avoid repeating the same logic for every horse. Instead, we just reuse the same function with different input values.
